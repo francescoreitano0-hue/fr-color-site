@@ -218,3 +218,50 @@ img{ max-width:100%; display:block; }
   font-size:14px;
   background:#fff;
 }
+/* =========================================
+   FIX DEFINITIVO LOGO & SCRITTA – FR COLOR
+   (HOME + PAGINE INTERNE)
+   ========================================= */
+
+/* ===== HEADER / TOPBAR ===== */
+.brand-mini {
+  display: flex;
+  align-items: center;
+}
+
+/* SCRITTA FR COLOR (pagine interne) */
+.brand-text {
+  font-size: 40px;      /* PC – GRANDE */
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* LOGO IMMAGINE IN TESTATA (se usato) */
+.brand-mini img {
+  height: 78px;         /* PC – GRANDE */
+  width: auto;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+  .brand-text {
+    font-size: 32px;    /* Mobile – BEN VISIBILE */
+  }
+
+  .brand-mini img {
+    height: 64px;       /* Mobile */
+  }
+}
+
+/* ===== HOME – LOGO CENTRALE ===== */
+.home-logo img {
+  max-width: 720px;     /* PC – PROTAGONISTA */
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 768px) {
+  .home-logo img {
+    max-width: 92%;     /* Mobile – GRANDE */
+  }
+}
