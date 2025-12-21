@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <title>Preventivi – FR Color</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="rainbow-line"></div>
+  <div class="wrap bar">
+    <div class="brand-mini"><a href="index.html"><img src="logo-text.png" alt="FR Color"></a></div>
+    <button class="menu-btn" aria-label="Apri menu" onclick="toggleMenu()"><span></span></button>
+    <nav class="nav" id="siteNav">
+      <a href="index.html">Home</a>
+      <a href="chi-siamo.html">Chi siamo</a>
+      <a href="servizi.html">Servizi</a>
+      <a class="active" href="preventivi.html">Preventivi</a>
+      <a href="promozioni.html">Promozioni</a>
+      <a href="galleria.html">Galleria</a>
+      <a href="contatti.html">Contatti</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap page">
+  <h1 class="h1">Richiedi un preventivo</h1>
+  <p class="lead">Compila il modulo: ti ricontattiamo con domande mirate e una stima chiara.</p>
+
+  <form class="form" onsubmit="event.preventDefault(); alert('Modulo demo: collegheremo invio a email/dominio FR Color quando pronto.');">
+    <div class="field">
+      <label>Nome e Cognome</label>
+      <input type="text" required placeholder="Es. Mario Rossi">
+    </div>
+
+    <div class="field">
+      <label>Telefono</label>
+      <input type="tel" required placeholder="Es. 333 1234567">
+    </div>
+
+    <div class="field">
+      <label>Tipologia lavoro</label>
+      <select required>
+        <option value="">Seleziona…</option>
+        <option>Interni</option>
+        <option>Esterni / Facciata</option>
+        <option>Rasatura</option>
+        <option>Pittura</option>
+        <option>Decorazioni</option>
+        <option>Altro</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Metri quadri indicativi</label>
+      <input type="text" placeholder="Es. 120 m² (se conosci)">
+    </div>
+
+    <div class="field">
+      <label>Indirizzo / Zona</label>
+      <input type="text" required placeholder="Es. Roma – zona Malatesta">
+    </div>
+
+    <div class="field">
+      <label>Descrizione</label>
+      <textarea required placeholder="Spiega cosa serve (stato attuale, colori, urgenza, ecc.)"></textarea>
+    </div>
+
+    <div class="field">
+      <button class="btn" type="submit">Invia richiesta</button>
+    </div>
+  </form>
+</main>
+
+<footer class="footer"><div class="wrap">© <span id="y"></span> FR Color</div></footer>
+<script>
+  document.getElementById("y").textContent = new Date().getFullYear();
+  function toggleMenu(){ document.getElementById('siteNav').classList.toggle('open'); }
+</script>
+</body>
+</html>
