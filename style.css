@@ -56,10 +56,17 @@ img{ max-width:100%; display:block; }
   padding:12px 0;
 }
 
-/* brand in alto (pagine interne) */
-.brand-mini{ display:flex; align-items:center; gap:12px; }
-.brand-mini img{ height:64px; width:auto; }        /* DESKTOP */
-@media (max-width:768px){ .brand-mini img{ height:54px; } }  /* MOBILE */
+/* LOGO TESTUALE – PAGINE INTERNE */
+.brand-mini img{
+  height: 88px;   /* DESKTOP – grande e leggibile */
+  width: auto;
+}
+
+@media (max-width: 768px){
+  .brand-mini img{
+    height: 64px; /* MOBILE */
+  }
+}
 
 /* menu desktop */
 .nav{ display:flex; align-items:center; gap:10px; }
@@ -120,11 +127,22 @@ img{ max-width:100%; display:block; }
   justify-content:center;
   padding:28px 0 60px;
 }
-.home-hero .logo-wrap{ width:min(1040px, 96vw); }  /* DESKTOP */
-@media (max-width:768px){
-  .home-hero .logo-wrap{ width:min(820px, 96vw); } /* MOBILE */
+
+/* HOME – LOGO CENTRALE */
+.home-hero .logo-wrap{
+  width: min(1400px, 98vw);  /* DESKTOP: quasi full */
 }
-.home-hero .logo-wrap img{ width:100%; height:auto; }
+
+.home-hero .logo-wrap img{
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 768px){
+  .home-hero .logo-wrap{
+    width: min(980px, 98vw); /* MOBILE */
+  }
+}
 
 }
 
