@@ -58,8 +58,8 @@ img{ max-width:100%; display:block; }
 
 /* brand in alto (pagine interne) */
 .brand-mini{ display:flex; align-items:center; gap:12px; }
-.brand-mini img{ height:54px; width:auto; }
-@media (max-width:768px){ .brand-mini img{ height:46px; } }
+.brand-mini img{ height:64px; width:auto; }        /* DESKTOP */
+@media (max-width:768px){ .brand-mini img{ height:54px; } }  /* MOBILE */
 
 /* menu desktop */
 .nav{ display:flex; align-items:center; gap:10px; }
@@ -120,10 +120,12 @@ img{ max-width:100%; display:block; }
   justify-content:center;
   padding:28px 0 60px;
 }
-.home-hero .logo-wrap{ width:min(860px, 92vw); }
+.home-hero .logo-wrap{ width:min(1040px, 96vw); }  /* DESKTOP */
 @media (max-width:768px){
-  .home-hero{ padding:18px 0 44px; }
-  .home-hero .logo-wrap{ width:min(680px, 92vw); }
+  .home-hero .logo-wrap{ width:min(820px, 96vw); } /* MOBILE */
+}
+.home-hero .logo-wrap img{ width:100%; height:auto; }
+
 }
 
 /* Pagine interne */
