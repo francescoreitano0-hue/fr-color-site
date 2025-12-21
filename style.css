@@ -265,3 +265,79 @@ img{ max-width:100%; display:block; }
     max-width: 92%;     /* Mobile – GRANDE */
   }
 }
+/* =====================================================
+   FIX DEFINITIVO HEADER + LOGO (HOME + INTERNE)
+   ===================================================== */
+
+/* ---------- TOPBAR (tutte le pagine) ---------- */
+.topbar{
+  min-height: 96px;              /* più aria */
+}
+
+.topbar .bar{
+  min-height: 96px;
+  align-items: center;
+}
+
+/* ---------- LOGO / SCRITTA IN ALTO A SINISTRA ---------- */
+.brand-mini{
+  display:flex;
+  align-items:center;
+}
+
+/* se usi IMMAGINE in alto */
+.brand-mini img{
+  height: 68px;                  /* GRANDE, leggibile */
+  width: auto;
+}
+
+/* se usi SCRITTA FR COLOR */
+.brand-text{
+  font-size: 34px;               /* GRANDE SUL SERIO */
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 768px){
+  .topbar,
+  .topbar .bar{
+    min-height: 88px;
+  }
+
+  .brand-mini img{
+    height: 60px;
+  }
+
+  .brand-text{
+    font-size: 28px;
+  }
+}
+
+/* ---------- HOME: LOGO CENTRALE ---------- */
+.home-hero{
+  min-height: calc(100vh - 96px);  /* togli vuoto inutile */
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.home-hero .logo-wrap{
+  width: min(1100px, 92vw);        /* LOGO DAVVERO GRANDE */
+}
+
+.home-hero .logo-wrap img{
+  width:100%;
+  height:auto;
+}
+
+/* MOBILE HOME */
+@media (max-width: 768px){
+  .home-hero{
+    min-height: calc(100vh - 88px);
+  }
+
+  .home-hero .logo-wrap{
+    width: 92vw;
+  }
+}
