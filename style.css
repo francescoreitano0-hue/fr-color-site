@@ -1,20 +1,9 @@
 :root{
-  --red:#E53935;
-  --orange:#FB8C00;
-  --yellow:#FDD835;
-  --green:#43A047;
-  --teal:#26A69A;
-  --blue:#1E88E5;
-  --violet:#8E24AA;
-
-  --navy:#1D3557;
-  --bg:#ffffff;
-  --soft:#F5F5F7;
-  --text:#1D3557;
-  --muted:#52637a;
-
-  --radius:16px;
-  --shadow:0 12px 28px rgba(29,53,87,.10);
+  --red:#E53935; --orange:#FB8C00; --yellow:#FDD835; --green:#43A047;
+  --teal:#26A69A; --blue:#1E88E5; --violet:#8E24AA;
+  --navy:#1D3557; --bg:#ffffff; --soft:#F5F5F7;
+  --text:#1D3557; --muted:#52637a;
+  --radius:16px; --shadow:0 12px 28px rgba(29,53,87,.10);
   --line:rgba(29,53,87,.12);
 }
 
@@ -22,11 +11,12 @@
 html,body{ height:100%; }
 body{
   margin:0;
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
   color:var(--text);
   background:var(--bg);
   line-height:1.45;
 }
+
 a{ color:inherit; text-decoration:none; }
 img{ max-width:100%; display:block; }
 
@@ -34,13 +24,12 @@ img{ max-width:100%; display:block; }
 
 .rainbow-line{
   height:4px;
-  background:linear-gradient(90deg,
-    var(--red), var(--orange), var(--yellow),
-    var(--green), var(--teal), var(--blue), var(--violet)
-  );
+  background:linear-gradient(90deg,var(--red),var(--orange),var(--yellow),var(--green),var(--teal),var(--blue),var(--violet));
 }
 
-/* HEADER */
+/* =========================
+   HEADER / MENU (ROBUSTO)
+   ========================= */
 .topbar{
   position:sticky;
   top:0;
@@ -48,28 +37,52 @@ img{ max-width:100%; display:block; }
   background:#fff;
   border-bottom:1px solid var(--line);
 }
-.topbar .bar{
+
+/* qualunque contenitore interno header */
+.topbar .bar,
+.topbar .topbar-inner,
+.topbar .wrap{
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:16px;
   padding:12px 0;
+  min-height:96px;              /* più “aria” = sembra premium */
 }
 
-/* LOGO TESTUALE – PAGINE INTERNE */
-.brand-mini img{
-  height: 88px;   /* DESKTOP – grande e leggibile */
-  width: auto;
+/* brand a sinistra: qualunque wrapper tu abbia */
+.brand-mini,
+.brand,
+.brand-left{
+  display:flex;
+  align-items:center;
+  gap:14px;
 }
 
-@media (max-width: 768px){
-  .brand-mini img{
-    height: 64px; /* MOBILE */
-  }
+/* ✅ SCRITTA/LOGO IN ALTO A SINISTRA (immagine) – prende qualunque <img> nel brand */
+.brand-mini img,
+.brand img,
+.brand-left img,
+.topbar img{
+  height:78px;                  /* DESKTOP: GRANDE */
+  width:auto;
+  max-height:none;
 }
 
-/* menu desktop */
-.nav{ display:flex; align-items:center; gap:10px; }
+/* ✅ se in alcune pagine usi testo */
+.brand-text{
+  font-size:40px;
+  font-weight:900;
+  line-height:1;
+  color:var(--navy);
+}
+
+/* NAV desktop */
+.nav{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
 .nav a{
   padding:10px 12px;
   border-radius:12px;
@@ -80,14 +93,14 @@ img{ max-width:100%; display:block; }
 .nav a:hover{ background:var(--soft); border-color:rgba(29,53,87,.10); }
 .nav a.active{ background:var(--soft); border-color:rgba(29,53,87,.18); }
 
-/* hamburger */
+/* burger */
 .menu-btn{
   display:none;
   align-items:center;
   justify-content:center;
-  height:44px;
-  width:44px;
-  border-radius:12px;
+  height:46px;
+  width:46px;
+  border-radius:14px;
   border:1px solid rgba(29,53,87,.18);
   background:#fff;
   cursor:pointer;
@@ -101,12 +114,13 @@ img{ max-width:100%; display:block; }
 .menu-btn span::before{ top:-6px; }
 .menu-btn span::after{ top:6px; }
 
-/* menu mobile */
+/* nav mobile */
 @media (max-width:860px){
   .menu-btn{ display:flex; }
   .nav{
     position:absolute;
-    left:0; right:0; top:72px;
+    left:0; right:0;
+    top:96px;
     display:none;
     flex-direction:column;
     align-items:stretch;
@@ -119,36 +133,76 @@ img{ max-width:100%; display:block; }
   .nav a{ padding:12px 12px; }
 }
 
-/* HOME */
+/* MOBILE: header e scritta/logo sempre grandi */
+@media (max-width:768px){
+  .topbar .bar,
+  .topbar .topbar-inner,
+  .topbar .wrap{
+    min-height:88px;
+    padding:14px 0;
+  }
+
+  .brand-mini img,
+  .brand img,
+  .brand-left img,
+  .topbar img{
+    height:64px;                /* MOBILE: GRANDE */
+  }
+
+  .brand-text{ font-size:32px; }
+}
+
+/* =========================
+   HOME (ROBUSTO)
+   ========================= */
+/* caso ideale */
 .home-hero{
-  min-height: calc(100vh - 72px);
+  min-height: calc(100vh - 96px);
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:28px 0 60px;
+  padding:18px 0 56px;
 }
-
-/* HOME – LOGO CENTRALE */
 .home-hero .logo-wrap{
-  width: min(1400px, 98vw);  /* DESKTOP: quasi full */
+  width:min(1200px, 96vw);      /* grande */
+  display:flex;
+  align-items:center;
+  justify-content:center;
 }
-
 .home-hero .logo-wrap img{
-  width: 100%;
-  height: auto;
+  width:100%;
+  height:auto;
+  max-width:1100px;             /* DESKTOP: protagonista */
 }
 
-@media (max-width: 768px){
+/* fallback: se hai solo un <main> con un logo dentro */
+main img[alt*="FR"],
+main img[alt*="Color"]{
+  max-width:1100px;
+  width:96vw;
+  height:auto;
+  margin:0 auto;
+}
+
+/* mobile home */
+@media (max-width:768px){
+  .home-hero{
+    min-height: calc(100vh - 88px);
+    padding:14px 0 44px;
+  }
   .home-hero .logo-wrap{
-    width: min(980px, 98vw); /* MOBILE */
+    width:96vw;
+  }
+  .home-hero .logo-wrap img{
+    max-width:96vw;
   }
 }
 
-}
-
-/* Pagine interne */
+/* =========================
+   Pagine interne
+   ========================= */
 .page{ padding:26px 0 60px; }
-.h1{ margin:0 0 8px; font-size:clamp(26px, 3vw, 36px); letter-spacing:-.02em; }
+.h1{ margin:0 0 8px; font-size:clamp(26px,3vw,36px); letter-spacing:-.02em; }
 .lead{ margin:0 0 22px; color:var(--muted); max-width:72ch; }
 
 .card{
@@ -160,8 +214,8 @@ img{ max-width:100%; display:block; }
 }
 
 .grid{ display:grid; gap:14px; }
-.grid-2{ grid-template-columns:repeat(2, minmax(0,1fr)); }
-.grid-3{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+.grid-2{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+.grid-3{ grid-template-columns:repeat(3,minmax(0,1fr)); }
 @media (max-width:860px){
   .grid-2{ grid-template-columns:1fr; }
   .grid-3{ grid-template-columns:1fr; }
@@ -172,26 +226,19 @@ img{ max-width:100%; display:block; }
   padding:10px 12px; border-radius:999px;
   background:var(--soft);
   border:1px solid rgba(29,53,87,.10);
-  font-weight:900;
+  font-weight:800;
 }
 .badge i{ width:10px; height:10px; border-radius:50%; display:inline-block; }
-.i-red{ background:var(--red); }
-.i-yellow{ background:var(--yellow); }
-.i-green{ background:var(--green); }
-.i-blue{ background:var(--blue); }
-.i-violet{ background:var(--violet); }
+.i-red{ background:var(--red); } .i-yellow{ background:var(--yellow); }
+.i-green{ background:var(--green); } .i-blue{ background:var(--blue); }
+.i-violet{ background:var(--violet); } .i-teal{ background:var(--teal); }
 
-/* Form */
+/* form */
 .form{ display:grid; gap:14px; margin-top:18px; }
-.field label{ display:block; font-weight:900; margin:0 0 6px; }
+.field label{ display:block; font-weight:800; margin:0 0 6px; }
 .field input,.field select,.field textarea{
-  width:100%;
-  padding:12px 12px;
-  border-radius:14px;
-  border:1px solid rgba(29,53,87,.18);
-  outline:none;
-  font-size:16px;
-  background:#fff;
+  width:100%; padding:12px 12px; border-radius:14px;
+  border:1px solid rgba(29,53,87,.18); outline:none; font-size:16px; background:#fff;
 }
 .field input:focus,.field select:focus,.field textarea:focus{
   border-color:rgba(30,136,229,.55);
@@ -200,13 +247,9 @@ img{ max-width:100%; display:block; }
 .field textarea{ min-height:120px; resize:vertical; }
 
 .btn{
-  appearance:none; border:none; cursor:pointer;
-  width:fit-content;
-  padding:12px 16px;
-  border-radius:14px;
-  color:#fff;
-  font-weight:900;
-  background:linear-gradient(90deg, var(--red), var(--orange), var(--yellow), var(--green), var(--teal), var(--blue), var(--violet));
+  appearance:none; border:none; cursor:pointer; width:fit-content;
+  padding:12px 16px; border-radius:14px; color:#fff; font-weight:900;
+  background:linear-gradient(90deg,var(--red),var(--orange),var(--yellow),var(--green),var(--teal),var(--blue),var(--violet));
   box-shadow:0 10px 22px rgba(29,53,87,.18);
 }
 .btn:hover{ filter:saturate(1.08); }
@@ -217,127 +260,4 @@ img{ max-width:100%; display:block; }
   color:var(--muted);
   font-size:14px;
   background:#fff;
-}
-/* =========================================
-   FIX DEFINITIVO LOGO & SCRITTA – FR COLOR
-   (HOME + PAGINE INTERNE)
-   ========================================= */
-
-/* ===== HEADER / TOPBAR ===== */
-.brand-mini {
-  display: flex;
-  align-items: center;
-}
-
-/* SCRITTA FR COLOR (pagine interne) */
-.brand-text {
-  font-size: 40px;      /* PC – GRANDE */
-  font-weight: 800;
-  line-height: 1;
-}
-
-/* LOGO IMMAGINE IN TESTATA (se usato) */
-.brand-mini img {
-  height: 78px;         /* PC – GRANDE */
-  width: auto;
-}
-
-/* ===== MOBILE ===== */
-@media (max-width: 768px) {
-  .brand-text {
-    font-size: 32px;    /* Mobile – BEN VISIBILE */
-  }
-
-  .brand-mini img {
-    height: 64px;       /* Mobile */
-  }
-}
-
-/* ===== HOME – LOGO CENTRALE ===== */
-.home-logo img {
-  max-width: 720px;     /* PC – PROTAGONISTA */
-  width: 100%;
-  height: auto;
-}
-
-@media (max-width: 768px) {
-  .home-logo img {
-    max-width: 92%;     /* Mobile – GRANDE */
-  }
-}
-/* =====================================================
-   FIX DEFINITIVO HEADER + LOGO (HOME + INTERNE)
-   ===================================================== */
-
-/* ---------- TOPBAR (tutte le pagine) ---------- */
-.topbar{
-  min-height: 96px;              /* più aria */
-}
-
-.topbar .bar{
-  min-height: 96px;
-  align-items: center;
-}
-
-/* ---------- LOGO / SCRITTA IN ALTO A SINISTRA ---------- */
-.brand-mini{
-  display:flex;
-  align-items:center;
-}
-
-/* se usi IMMAGINE in alto */
-.brand-mini img{
-  height: 68px;                  /* GRANDE, leggibile */
-  width: auto;
-}
-
-/* se usi SCRITTA FR COLOR */
-.brand-text{
-  font-size: 34px;               /* GRANDE SUL SERIO */
-  font-weight: 800;
-  line-height: 1;
-}
-
-/* ---------- MOBILE ---------- */
-@media (max-width: 768px){
-  .topbar,
-  .topbar .bar{
-    min-height: 88px;
-  }
-
-  .brand-mini img{
-    height: 60px;
-  }
-
-  .brand-text{
-    font-size: 28px;
-  }
-}
-
-/* ---------- HOME: LOGO CENTRALE ---------- */
-.home-hero{
-  min-height: calc(100vh - 96px);  /* togli vuoto inutile */
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-
-.home-hero .logo-wrap{
-  width: min(1100px, 92vw);        /* LOGO DAVVERO GRANDE */
-}
-
-.home-hero .logo-wrap img{
-  width:100%;
-  height:auto;
-}
-
-/* MOBILE HOME */
-@media (max-width: 768px){
-  .home-hero{
-    min-height: calc(100vh - 88px);
-  }
-
-  .home-hero .logo-wrap{
-    width: 92vw;
-  }
 }
